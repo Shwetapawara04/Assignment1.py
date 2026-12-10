@@ -1,7 +1,8 @@
 # Assignment1.py
 Introduction
 
-This repository contains the solutions for Practical Assignment 3. It includes three Python programs based on exception handling, classes, objects and multithreading.
+This repository contains the solutions for Practical Assignment 3.
+It includes three Python programs based on exception handling, classes, objects and multithreading.
 
 Questions Covered
 
