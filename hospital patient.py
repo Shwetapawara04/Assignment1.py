@@ -4,26 +4,31 @@ import threading
 
 # Create Patient class
 class Patient:
+
     def __init__(self, pid, name, disease):
         self.pid = pid
         self.name = name
         self.disease = disease
 
-    # Registration thread function
+    # Patient registration method
     def registration(self):
-        print("\n--- Patient Registration ---")
+        print("\n===== PATIENT REGISTRATION =====")
         print("Patient ID:", self.pid)
         print("Patient Name:", self.name)
         print("Disease Name:", self.disease)
+        print("Registration Completed!")
 
-    # Consultation thread function
+    # Patient consultation method
     def consultation(self):
-        print("\n--- Consultation Details ---")
-        print("Patient", self.name, "is under consultation.")
+        print("\n===== PATIENT CONSULTATION =====")
+        print("Patient Name:", self.name)
+        print("Disease:", self.disease)
         print("Consultation Status: Completed")
 
 
 try:
+    print("===== WELCOME TO HOSPITAL MANAGEMENT =====")
+
     # Accept patient details
     pid = input("Enter Patient ID: ")
 
@@ -43,11 +48,11 @@ try:
     # Create patient object
     p = Patient(pid, name, disease)
 
-    # Create two threads
+    # Create registration and consultation threads
     t1 = threading.Thread(target=p.registration)
     t2 = threading.Thread(target=p.consultation)
 
-    # Start threads
+    # Start both threads
     t1.start()
     t2.start()
 
@@ -55,8 +60,10 @@ try:
     t1.join()
     t2.join()
 
+    print("\nPatient management process completed!")
+
 except ValueError as e:
-    print("Error:", e)
+    print("Input Error:", e)
 
 except Exception as e:
     print("Unexpected Error:", e)
